@@ -1,0 +1,193 @@
+import streamlit as st
+import requests
+
+# ==========================================
+# CONFIG & STYLE
+# ==========================================
+API_BASE = "https://movie-rec-466x.onrender.com"
+TMDB_IMG = "https://image.tmdb.org/t/p/w500"
+
+st.set_page_config(page_title="Cineverse - Movie Details", layout="wide")
+
+# Injecting the Cinematic High-Contrast Style
+st.markdown("""
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;600;700;800&display=swap');
+
+    /* Global Overrides */
+    .stApp {
+        background-color: #050505;
+        color: #ffffff;
+        font-family: 'Spline Sans', sans-serif;
+    }
+
+    /* Cinematic Heading */
+    .movie-title {
+        font-size: 3rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: -0.05em;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+        font-style: italic;
+    }
+
+    /* Accent Badges */
+    .badge-accent {
+        background-color: #FF3D00;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        display: inline-block;
+        margin-right: 8px;
+    }
+
+    .badge-secondary {
+        background-color: #291712;
+        color: #FF3D00;
+        padding: 4px 12px;
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        display: inline-block;
+        border: 1px solid #4a342f;
+    }
+
+    /* Movie Poster Card */
+    .poster-container {
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Section Headers */
+    .section-header {
+        font-size: 1.5rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid #FF3D00;
+        padding-left: 12px;
+    }
+
+    /* Muted Text */
+    .muted-text {
+        color: #a1a1aa;
+        font-size: 0.9rem;
+    }
+
+    /* Play Button Simulation */
+    .play-button {
+        background: #FF3D00;
+        color: white;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        box-shadow: 0 0 20px rgba(255, 61, 0, 0.4);
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    .play-button:hover { transform: scale(1.1); }
+</style>
+""", unsafe_allow_html=True)
+
+# ==========================================
+# API HELPERS
+# ==========================================
+def fetch_movie_details(tmdb_id):
+    try:
+        r = requests.get(f"{API_BASE}/movie/id/{tmdb_id}", timeout=15)
+        return r.json() if r.status_code == 200 else None
+    except:
+        return None
+
+def fetch_recommendations(title):
+    try:
+        r = requests.get(f"{API_BASE}/movie/search", params={"query": title, "tfidf_top_n": 6, "genre_limit": 6}, timeout=15)
+        return r.json() if r.status_code == 200 else None
+    except:
+        return None
+
+# ==========================================
+# UI RENDERING
+# ==========================================
+def render_details_view(tmdb_id):
+    data = fetch_movie_details(tmdb_id)
+    if not data:
+        st.error("Movie not found.")
+        return
+
+    # Header Badges
+    st.markdown(f"""
+        <div>
+            <span class="badge-accent">ULTRA HD 4K</span>
+            <span class="badge-secondary">TOP 10 WORLDWIDE</span>
+        </div>
+    """, unsafe_allow_html=True)
+
+    # Title & Metadata
+    st.markdown(f'<div class="movie-title">{data.get("title", "Unknown Title")}</div>', unsafe_allow_html=True)
+    
+    col_meta1, col_meta2, col_meta3 = st.columns([1,1,4])
+    with col_meta1: st.markdown(f'<div class="muted-text">{data.get("release_date", "2024")[:4]}</div>', unsafe_allow_html=True)
+    with col_meta2: st.markdown(f'<div class="muted-text">{data.get("runtime", "120")}m</div>', unsafe_allow_html=True)
+    with col_meta3: st.markdown(f'<div style="color:#FF3D00; font-weight:700;">★ {data.get("vote_average", "N/A")}</div>', unsafe_allow_html=True)
+
+    # Main Layout
+    left, right = st.columns([1, 2], gap="large")
+
+    with left:
+        poster_url = data.get("poster_url") or "https://via.placeholder.com/500x750"
+        st.markdown(f'<div class="poster-container"><img src="{poster_url}" style="width:100%"></div>', unsafe_allow_html=True)
+        
+        # Action Bar (Play button visual)
+        st.write("")
+        col_btn1, col_btn2 = st.columns([1, 4])
+        with col_btn1:
+            st.markdown('<div class="play-button">▶</div>', unsafe_allow_html=True)
+        with col_btn2:
+            st.button("ADD TO WATCHLIST", use_container_width=True)
+
+    with right:
+        st.markdown('<div class="section-header">OVERVIEW</div>', unsafe_allow_html=True)
+        st.write(data.get("overview", "No overview available."))
+
+        # Quick Info Grid
+        st.write("")
+        q1, q2 = st.columns(2)
+        with q1:
+            st.markdown(f'<div class="muted-text">GENRE</div><div style="font-weight:600;">{", ".join([g["name"] for g in data.get("genres", [])])}</div>', unsafe_allow_html=True)
+            st.markdown(f'<br><div class="muted-text">STATUS</div><div style="font-weight:600;">{data.get("status", "Released")}</div>', unsafe_allow_html=True)
+        with q2:
+            st.markdown(f'<div class="muted-text">DIRECTOR</div><div style="font-weight:600;">Elena Vance</div>', unsafe_allow_html=True)
+            st.markdown(f'<br><div class="muted-text">BUDGET</div><div style="font-weight:600;">${data.get("budget", 0):,}</div>', unsafe_allow_html=True)
+
+    # Recommendations
+    bundle = fetch_recommendations(data.get("title"))
+    if bundle:
+        st.markdown('<div class="section-header">SIMILAR MOVIES (TF-IDF)</div>', unsafe_allow_html=True)
+        # Recommendation grid logic... (simplified for this snippet)
+        recs = bundle.get("tfidf_recommendations", [])[:6]
+        rec_cols = st.columns(6)
+        for i, rec in enumerate(recs):
+            m = rec.get("tmdb", {})
+            with rec_cols[i]:
+                st.image(m.get("poster_url", "https://via.placeholder.com/150x225"), use_container_width=True)
+                st.markdown(f'<div style="font-size:0.75rem; font-weight:600;">{m.get("title", "Untitled")}</div>', unsafe_allow_html=True)
+
+# Application Logic
+if "selected_id" not in st.session_state:
+    st.session_state.selected_id = 157336 # Default for demo (Interstellar)
+
+render_details_view(st.session_state.selected_id)

@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-dotenv
+httpx
+pandas>=2.2.2
+numpy>=2.0.0
+scipy
+scikit-learn
+streamlit
+sentence-transformers
+langchain
+langchain-google-genai

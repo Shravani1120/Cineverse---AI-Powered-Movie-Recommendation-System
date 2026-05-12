@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#291712",
+                        "tertiary": "#a6c8ff",
+                        "tertiary-fixed-dim": "#a6c8ff",
+                        "tertiary-container": "#2d91ff",
+                        "on-primary": "#621100",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-primary-fixed": "#3c0700",
+                        "surface-container-high": "#392520",
+                        "secondary-fixed": "#e5e2e1",
+                        "secondary": "#c8c6c5",
+                        "on-background": "#fddbd3",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#fddbd3",
+                        "surface-dim": "#200f0b",
+                        "outline": "#ae887f",
+                        "inverse-surface": "#fddbd3",
+                        "surface-bright": "#4a342f",
+                        "on-tertiary-fixed": "#001c3b",
+                        "primary": "#ffb4a2",
+                        "on-primary-container": "#560e00",
+                        "surface-container-highest": "#45302a",
+                        "inverse-primary": "#b42800",
+                        "surface-variant": "#45302a",
+                        "surface-tint": "#ffb4a2",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#e8bdb3",
+                        "primary-fixed-dim": "#ffb4a2",
+                        "on-secondary-container": "#b7b5b4",
+                        "outline-variant": "#5e3f38",
+                        "primary-fixed": "#ffdad2",
+                        "surface": "#200f0b",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#004787",
+                        "surface-container-lowest": "#1a0a06",
+                        "background": "#200f0b",
+                        "surface-container": "#2d1b16",
+                        "on-tertiary": "#003060",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-container": "#002a54",
+                        "on-primary-fixed-variant": "#8a1d00",
+                        "secondary-container": "#474746",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "tertiary-fixed": "#d5e3ff",
+                        "inverse-on-surface": "#402b26",
+                        "primary-container": "#ff562c",
+                        "on-secondary": "#313030",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "gutter": "16px",
+                        "container-margin": "24px",
+                        "card-gap": "20px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Spline Sans"],
+                        "label-caps": ["Spline Sans"],
+                        "title-sm": ["Spline Sans"],
+                        "headline-md": ["Spline Sans"],
+                        "display-lg": ["Spline Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "title-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #050505;
+            color: #fddbd3;
+        }
+        .glass-panel {
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .scrim-v {
+            background: linear-gradient(to bottom, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.8) 70%, #050505 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md selection:bg-primary-container selection:text-white">
+<!-- Top Navigation -->
+<header class="bg-[#050505]/80 backdrop-blur-md text-[#FF3D00] font-['Spline_Sans'] font-bold tracking-tighter uppercase docked full-width top-0 z-50 border-b border-white/10 shadow-2xl shadow-black flex justify-between items-center w-full px-6 py-4 fixed">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-white transition-colors duration-300">menu</span>
+<h1 class="text-2xl font-black italic text-[#FF3D00] tracking-widest">CINEVERSE</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="text-[#FF3D00] transition-colors duration-300" href="#">Home</a>
+<a class="text-zinc-400 hover:text-white transition-colors duration-300" href="#">Search</a>
+<a class="text-zinc-400 hover:text-white transition-colors duration-300" href="#">Library</a>
+</nav>
+<div class="w-10 h-10 rounded-full border-2 border-primary-container overflow-hidden">
+<img alt="User Profile" data-alt="A professional studio portrait of a modern cinephile with a sleek, minimalist aesthetic. The lighting is dramatic high-contrast with deep shadows and soft amber highlights, reflecting a premium dark-mode interface. The background is a soft-focus dark charcoal, ensuring the subject stands out with an authoritative yet creative presence. This image maintains the brand's sophisticated and theatrical personality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjDMAPYP-aL9DWEZxSmA-Hq2lBRXA_BOKelQ1SBP0VKcNxPKLXBaHcm2oHCTR-vIkMsPUoy00-9GrHirNXAL3LrpEAdthZgCtDPxHV02lrwuU9wbLSfRZgrOcP0kx0bEOoay2uye3pUw18CWxYerseAm4jRQTtFgALzPLOgUkfV_ZLQVh48pe5ZUjXVtZN3_ChdmIackyjtWe56CSSCYjEiQa_2A58S3Wh9UvnN3VjrwF14KPjnUJOvugzcN8Pd60b-hc7Xi2O0_fU"/>
+</div>
+</div>
+</header>
+<main class="pb-24">
+<!-- Hero Backdrop Section -->
+<section class="relative h-[618px] w-full overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A breathtaking cinematic landscape from a high-budget sci-fi epic, showing a neon-lit futuristic city beneath a swirling nebula of deep oranges and fiery reds. The lighting is cinematic and moody, with high contrast between the dark silhouettes of skyscrapers and the vibrant glow of the sky. The visual style is polished and editorial, perfectly matching the theatrical and high-stakes atmosphere of a modern cinema experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuAVjqqN4j7EKULrzEbBCQv2hlfBsVBgNFbEra2n7lr3mCybiuLPL2JzaNRCYE_JRDqvX8sUzIBRtolGsS2El-jPszHXEQIrLtzrIAcF-K4OZ0E51GSbXood3vCTy9Ktja6bfrTphcdaRFmQSB6277ZypT6ITQ820eowC8Fy8CVL9N4P5QWI6BDpU8jeMKvslhBCW9fhzYNHGoYn0fONTh2wyOr7cTgR7O5EOf1KIi_w1idlhT73DTW8I7xN6YlecIewL_3N1LnX6d"/>
+<div class="absolute inset-0 scrim-v"></div>
+</div>
+<!-- Floating FAB for Play -->
+<div class="absolute bottom-12 right-12 z-20">
+<button class="bg-[#FF3D00] text-white w-20 h-20 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,61,0,0.4)] active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">play_arrow</span>
+</button>
+</div>
+</section>
+<!-- Movie Detail Content -->
+<section class="max-w-7xl mx-auto px-6 -mt-48 relative z-10">
+<div class="flex flex-col md:flex-row gap-12">
+<!-- Poster -->
+<div class="w-full md:w-80 shrink-0">
+<div class="aspect-[2/3] rounded-xl overflow-hidden shadow-2xl border border-white/10 group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="An artistic movie poster for a gripping drama, featuring a central dramatic figure surrounded by abstract strokes of orange-red paint against a charcoal background. The composition is professional and balanced, using a 2:3 aspect ratio typical of premium cinema marketing. The lighting is theatrical, emphasizing depth and texture, while the high-contrast color palette of black, white, and primary red creates a powerful visual impact." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgqiDgHKWlBSJ7XehHKazrUglh2x1ThfA-3tcQjY2YP_3hDA3_QU5TFCTY8KVWZ7PLb99A15pZJYEH9rdHKePZRpufMUFXL00ZcMivbaL7EgNzBT7yvM0D7BT9F9zO52xE21hOvh0Gu5Y9iSxtsVegYR8EvspLSwgMakUNzvSxSFP_lIqbIoPx7M1a7--H9akSuXQabtXQb-XGVzEwMsCe46h3amsjPEjysWjy3EoGJNi4jSpNK3P8Ryzrr5vCNiqTJevcuNTIMlOS"/>
+</div>
+</div>
+<!-- Metadata -->
+<div class="flex-1 pt-12 md:pt-48">
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full font-label-caps text-label-caps uppercase">Ultra HD 4K</span>
+<span class="bg-surface-container-highest text-on-surface px-3 py-1 rounded-full font-label-caps text-label-caps uppercase">Top 10 Worldwide</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-white mb-2 uppercase italic tracking-tighter">Interstellar Odyssey</h2>
+<div class="flex items-center gap-4 mb-8 text-zinc-400 font-body-md text-body-md">
+<span>2024</span>
+<span class="w-1 h-1 bg-zinc-600 rounded-full"></span>
+<span>2h 45m</span>
+<span class="w-1 h-1 bg-zinc-600 rounded-full"></span>
+<div class="flex items-center gap-1 text-[#FF3D00]">
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+<span class="font-bold">9.2</span>
+</div>
+</div>
+<div class="mb-10 max-w-2xl">
+<h3 class="font-label-caps text-label-caps text-zinc-500 uppercase mb-3 tracking-widest">Overview</h3>
+<p class="font-body-md text-body-md text-zinc-300 leading-relaxed">
+                            In a race against time, a team of pioneers undertakes a daring mission across the event horizon. As reality bends and civilizations hang in the balance, one explorer must face the echoes of their past to forge a new future for humanity. A cinematic tour de force that redefines the limits of visual storytelling.
+                        </p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div>
+<h4 class="font-label-caps text-label-caps text-zinc-500 uppercase mb-1">Genre</h4>
+<p class="text-white font-medium">Sci-Fi, Adventure</p>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-zinc-500 uppercase mb-1">Director</h4>
+<p class="text-white font-medium">Elena Vance</p>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-zinc-500 uppercase mb-1">Status</h4>
+<p class="text-white font-medium">Released</p>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-zinc-500 uppercase mb-1">Budget</h4>
+<p class="text-white font-medium">$185M</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recommendations: Similar Movies (TF-IDF) -->
+<section class="max-w-7xl mx-auto px-6 mt-24">
+<div class="flex items-center justify-between mb-8 border-b border-white/10 pb-4">
+<h3 class="font-headline-md text-headline-md text-white uppercase tracking-tighter">Similar Movies <span class="text-primary-container text-sm font-normal normal-case opacity-50 ml-2">(TF-IDF Analysis)</span></h3>
+<button class="text-zinc-500 hover:text-white transition-all font-label-caps text-label-caps uppercase">View All</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-card-gap">
+<!-- Movie Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-surface-container-highest border border-white/5 mb-3">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A moody cinematic movie poster showing a lone figure standing before a massive monolithic structure in a desolate desert. The lighting is harsh and theatrical, with deep shadows and vibrant orange rim lighting. The overall aesthetic is high-contrast and authoritative, fitting into a premium dark-themed cinematic gallery with sophisticated visual depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXfj63mUFXxGXOSEHpwSC7guwTEofy6ktK76hmKwJ1DWJwq-2EiBpmvwMbPvpzG7AtMMjKZYeGidGXs5IOvJ-28kZQpFO6jwPq2Zz9H6chMGTCGa80FVTcuwehDA2ShG1GzeHOvT4y_aXL5dODsN3pFQJ4eZTRVyddsu1cz5KV7lSQxM8rL2T-7lAW-7kyyTX25R7kJcGlwTZrQH_60kfXwmSBQiU5MNBr6TUWd_-WMQKQxYglf2W20LSz1FbgVLBimS139fCUFee3"/>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-zinc-800">
+<div class="h-full bg-[#FF3D00] w-[65%]"></div>
+</div>
+</div>
+<h4 class="font-title-sm text-sm text-white group-hover:text-[#FF3D00] transition-colors line-clamp-1">Nebula Protocol</h4>
+<p class="text-zinc-500 text-xs uppercase tracking-wider font-bold">Sci-Fi • 2023</p>
+</div>
+<!-- Movie Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-surface-container-highest border border-white/5 mb-3">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A dramatic movie poster featuring a close-up of a high-tech astronaut helmet reflecting a star-filled void. The lighting is cool-toned with sharp highlights and deep blacks, contrasted by small glowing orange dashboard indicators. The visual style is sleek and modern, emphasizing the high-stakes atmosphere of space exploration in a theatrical dark room environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzYaIsTdfaLq_dnCz-1dSnrR_XjaM3523Ko9XaEtO7srxhjqr7YGAD_Ch9dOKVo_92gNcW6Bz5-Ku9EwM3ib6wMjREVi7kmJ1wt3PLMUWAcCHjtqBP7Q1NLmtNRwkb7zxeexGK-fUSVvZtjQBVHc60t5iQ0ieH-o1eFM2Af9nBrL2Rp1evUEmANZW3UauBj3VJunpQ7ZCg6CTFpVBrenneScJJM8O8cYp_9WGpWuvzx9gnGudAoUUBBMzy-30o_LmZyElWSJEmz5GT"/>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-zinc-800">
+<div class="h-full bg-[#FF3D00] w-[20%]"></div>
+</div>
+</div>
+<h4 class="font-title-sm text-sm text-white group-hover:text-[#FF3D00] transition-colors line-clamp-1">Event Horizon X</h4>
+<p class="text-zinc-500 text-xs uppercase tracking-wider font-bold">Sci-Fi • 2022</p>
+</div>
+<!-- Movie Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-surface-container-highest border border-white/5 mb-3">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A cinematic film poster depicting an underwater research facility glowing with teal lights against the deep black of the ocean. The composition uses a low-angle perspective to create a sense of scale and authoritative presence. Splashes of warm orange light from interior windows provide a vibrant contrast to the dark surroundings, maintaining the brand's editorial and high-contrast look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4EJb7xY8vj_5eOsCtkhvsbkpx_HJvhulg7OPweV0SzYO6jZnSioC3b2AbymZdQfS_ZpilZANgkVnziQliTZwiUr4tdwyLSalDVUk6RkQXm0l3LKI0iERuhcPopSbQ91E06ZGRbcETBtixDGUUE4iKFuuij6fdDVDYhgCFf1zorUHHl7yQnOWLtcLPI6g1KtxoZPGKhI4jL9tm8nyae1QasetwMwOeXzNiKW4NBVKLcLyKkFobs-wIVOeTcDUpVCxLYpfZa1v7GsV1"/>
+</div>
+<h4 class="font-title-sm text-sm text-white group-hover:text-[#FF3D00] transition-colors line-clamp-1">Deep Signal</h4>
+<p class="text-zinc-500 text-xs uppercase tracking-wider font-bold">Thriller • 2024</p>
+</div>
+<!-- Movie Card 4 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-surface-container-highest border border-white/5 mb-3">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="An editorial-style movie poster showing a dark silhouettes of futuristic soldiers against a massive setting sun on a foreign planet. The color palette is dominated by deep blacks and intense, fiery oranges. The lighting is cinematic, capturing the high-stakes and immersive atmosphere of an authoritative war drama in a science-fiction setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAO9r4rGBASgJF_SZUt3CpDn4UsckHmCkqkGzGiYkZJc1pqR4NLS6LLsaGaDGbNJiuR7i5RoHqvHF5sREyTAEfRiaHUHIXXY5UQNypDL2zDWox37h2QyHfri2kwMvOgs6zTiDtyruATXUovrDh3L-dje1eD7DG6VLMk_NQm-ausdOdrNRaLsfX7w5nySmkejbHHeFus2M2Ij7V0lpRyPEmenwPH3zOiLwmcSjBH94tphqpZJXgjUS7ZtF_YKAB8Rl5znrhOxu58paR0"/>
+</div>
+<h4 class="font-title-sm text-sm text-white group-hover:text-[#FF3D00] transition-colors line-clamp-1">Mars Reborn</h4>
+<p class="text-zinc-500 text-xs uppercase tracking-wider font-bold">Sci-Fi • 2021</p>
+</div>
+<!-- Movie Card 5 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-surface-container-highest border border-white/5 mb-3">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A theatrical movie poster featuring a surreal architectural landscape of impossible geometric shapes floating in a dark, starry expanse. The lighting is dramatic, with glowing edges in vibrant orange-red against a charcoal sky. The visual style is premium and high-concept, designed to evoke a sense of awe and discovery within a sophisticated dark-mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaK2gZf6Vrl5jDnQ_FzyXt1B60-N2vVovWZqzrvLeuADbCd1w_vAcyjBz8EXtvZ9QBy6ZIV9Wp26xmo0I4zij6d8RBsDiUAwtrXMhAE-7i9eLgHUVSPF9cRR-8cfYSCjh6CBGJLrhCs02kn0UANTyaa5WDH_oJBJON_Zg-k0llZ9KdO3X7aNZzpMsdhlti7SnJnfbAWF5ZFMOoIE_0ZPFv8RTFgTSZOj5kOXyS_wNoxJQ4DfW-iZgHSyL_Ro_Jfy9k-a_47o0PFm4S"/>
+</div>
+<h4 class="font-title-sm text-sm text-white group-hover:text-[#FF3D00] transition-colors line-clamp-1">The Geometric Void</h4>
+<p class="text-zinc-500 text-xs uppercase tracking-wider font-bold">Mystery • 2024</p>
+</div>
+</div>
+</section>
+<!-- Recommendations: More Like This (Genre) -->
+<section class="max-w-7xl mx-auto px-6 mt-16 mb-12">
+<div class="flex items-center justify-between mb-8 border-b border-white/10 pb-4">
+<h3 class="font-headline-md text-headline-md text-white uppercase tracking-tighter">More Like This <span class="text-primary-container text-sm font-normal normal-case opacity-50 ml-2">(Genre Matches)</span></h3>
+<button class="text-zinc-500 hover:text-white transition-all font-label-caps text-label-caps uppercase">Explore Genre</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-card-gap">
+<!-- Large Recommendation Card 1 -->
+<div class="col-span-2 group relative overflow-hidden rounded-2xl aspect-[16/9] glass-panel border border-white/10">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A widescreen cinematic frame showing an alien forest under twin moons, with bioluminescent plants glowing in shades of electric blue and vibrant orange. The lighting is soft and ethereal, creating a rich atmosphere of wonder and high-stakes exploration. The composition is professional and expansive, adhering to the lean-back experience of a premium cinema application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtYQcWBzXYTv8P7DwN1PswxYhcglji00Xe6eU2d38WsPpRKCaULM34hIjw_EeabPWHu29HTmqzMbBZ2mOWiC_CsFermp_KWxMeF3hii0PrNONiXGvZ54R1A4_acXahKeovxaqJAS0jJjaSSuUCpZmD_K3qyDz4u1DAXFLaux72b4SRYuf4oUNc3-o2AtLw52lvfkTsoZ7GLIOMWOb_AgK8MdMI59VmdlX4AWhVdnK4zWJL7Xy3sIziyRr9AZk8JCrvhNFhW-vxrtpW"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-8 flex flex-col justify-end">
+<div class="mb-2">
+<span class="bg-[#FF3D00] text-white px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest">Recommended</span>
+</div>
+<h4 class="text-2xl font-display-lg text-white mb-2 uppercase italic tracking-tighter">Starship Vanguard</h4>
+<p class="text-zinc-400 line-clamp-2 max-w-md">Discover the origins of the planetary federation in this epic prequel to the beloved space opera franchise.</p>
+</div>
+</div>
+<!-- Small Grid Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[2/3] rounded-lg overflow-hidden bg-surface-container-highest border border-white/5 mb-3">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A high-contrast movie poster of a futuristic hacker's workspace, illuminated by multiple glowing screens displaying complex data in vibrant orange. The surrounding room is in deep charcoal shadow, creating a dramatic and authoritative atmosphere. The visual style is sleek, modern, and theatrical, perfectly aligning with a dark-mode cinephile platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgmYblFFmcHENSKP0IPGpxdpw1Rf6YdE4ykqBjzxBAudUZWqfglwt5Cq7ZOs5qN7NFa99OAulxYSb01Zb3zq6NDLemDyGAsPvmStpyMEjOcgWUUcoAFjtWwL5WTFE8xG6CWsUhHDu3429vcFVq6yur8YYStdXs-pd_qLfaW2P0guyuI12ivbrwqjosLZKc4qAsG6jZxVKaZUI6a81Rw50BFXJbaIRhvxGmmTHlHDYU3bTjCk4UiyYMbcDbdRoS9iwgrRNHlV0El6VG"/>
+</div>
+<h4 class="font-title-sm text-sm text-white line-clamp-1">Cyber Echo</h4>
+<p class="text-zinc-500 text-xs uppercase tracking-wider font-bold">Sci-Fi • 2023</p>
+</div>
+<!-- Small Grid Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[2/3] rounded-lg overflow-hidden bg-surface-container-highest border border-white/5 mb-3">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A cinematic film poster showing a close-up of a dramatic eye reflecting a supernova explosion. The lighting is incredibly high-contrast, with intense whites and oranges against a deep black iris. The overall effect is authoritative and visually striking, embodying the high-concept and theatrical nature of the Cineverse brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcQr0KNxxiw_R5map9gocAJasLVLIeIPbgwVq8ViLnRGJ1-_fIhkYsZoKKZNusor6HWmGJZ-cs8bwJAAvxWmAua1RtEmAG0gIeIKfQ2h7C1dCl1vO8xmhJVH9dD7-hQqr2kCll-mfN_tO2wjZwS5PfmCXQXwvwPMRag7Du2UYu4BsNU-2agUsWbsH3gcqSrgVgfPgicgzPhRtHZyYekMb08_klVxUmp23T5lxPbvQbCBQaidrmND7tptTNfd12dLu5-mGKMPUs2HYA"/>
+</div>
+<h4 class="font-title-sm text-sm text-white line-clamp-1">Last Light</h4>
+<p class="text-zinc-500 text-xs uppercase tracking-wider font-bold">Sci-Fi • 2024</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell (Mobile Only) -->
+<nav class="md:hidden bg-[#121212]/90 backdrop-blur-lg fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 border-t border-white/5 shadow-[0_-8px_24px_rgba(0,0,0,0.5)]">
+<div class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Spline_Sans'] text-[10px] font-bold uppercase tracking-wider mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all">
+<span class="material-symbols-outlined">search</span>
+<span class="font-['Spline_Sans'] text-[10px] font-bold uppercase tracking-wider mt-1">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#FF3D00] relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-[#FF3D00] after:rounded-full">
+<span class="material-symbols-outlined">movie_filter</span>
+<span class="font-['Spline_Sans'] text-[10px] font-bold uppercase tracking-wider mt-1">Library</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Spline_Sans'] text-[10px] font-bold uppercase tracking-wider mt-1">Profile</span>
+</div>
+</nav>
+</body></html>

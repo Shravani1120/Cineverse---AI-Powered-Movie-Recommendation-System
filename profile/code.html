@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#fddbd3",
+                    "outline-variant": "#5e3f38",
+                    "on-tertiary": "#003060",
+                    "on-secondary-fixed-variant": "#474746",
+                    "primary": "#ffb4a2",
+                    "on-error": "#690005",
+                    "on-surface-variant": "#e8bdb3",
+                    "surface-container-highest": "#45302a",
+                    "surface": "#200f0b",
+                    "surface-container": "#2d1b16",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "primary-fixed": "#ffdad2",
+                    "tertiary-fixed-dim": "#a6c8ff",
+                    "on-primary-fixed": "#3c0700",
+                    "on-primary-container": "#560e00",
+                    "on-background": "#fddbd3",
+                    "inverse-on-surface": "#402b26",
+                    "primary-container": "#ff562c",
+                    "on-tertiary-fixed-variant": "#004787",
+                    "inverse-primary": "#b42800",
+                    "surface-tint": "#ffb4a2",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-primary": "#621100",
+                    "surface-container-low": "#291712",
+                    "primary-fixed-dim": "#ffb4a2",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-container": "#2d91ff",
+                    "surface-container-high": "#392520",
+                    "on-secondary-container": "#b7b5b4",
+                    "outline": "#ae887f",
+                    "secondary": "#c8c6c5",
+                    "on-tertiary-container": "#002a54",
+                    "background": "#200f0b",
+                    "secondary-container": "#474746",
+                    "surface-container-lowest": "#1a0a06",
+                    "tertiary-fixed": "#d5e3ff",
+                    "surface-dim": "#200f0b",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#001c3b",
+                    "on-surface": "#fddbd3",
+                    "surface-variant": "#45302a",
+                    "surface-bright": "#4a342f",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-secondary": "#313030",
+                    "tertiary": "#a6c8ff",
+                    "on-primary-fixed-variant": "#8a1d00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin": "24px",
+                    "unit": "8px",
+                    "card-gap": "20px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Spline Sans"],
+                    "title-sm": ["Spline Sans"],
+                    "body-md": ["Spline Sans"],
+                    "label-caps": ["Spline Sans"],
+                    "headline-md": ["Spline Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "title-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #050505; color: #fddbd3; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .tonal-shift-bg { background: linear-gradient(180deg, rgba(18,18,18,0.8) 0%, rgba(5,5,5,1) 100%); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#050505]/80 backdrop-blur-lg border-b border-white/5 shadow-2xl shadow-black flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#FF3D00]" data-icon="movie_filter">movie_filter</span>
+<h1 class="font-['Spline_Sans'] font-bold tracking-tight text-2xl font-black text-[#FF3D00] tracking-tighter">CINEVERSE</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-zinc-400 hover:text-white transition-colors cursor-pointer" data-icon="search">search</span>
+<div class="w-10 h-10 rounded-full border-2 border-[#FF3D00] overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a modern user with soft cinematic lighting. The individual has a friendly expression, set against a dark, out-of-focus background that fits a premium cinema app aesthetic. The color palette is dominated by deep blacks and warm skin tones, with a subtle orange-red rim light to match the Cineverse brand colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRAP52mw6r_A_1riSjvgN5gwANQ1BBHft5-ZjL0In_xNKliUcnYARelZQrvdGs_Mw_ObeJciUwamlzzFPXi3nZHIumGS4URQ6veUnfYv1z_K-wWW_3mxUAoJHulWeY4q83bw5FjLa8ld3JBT-pa4_qVIKdxOVdJQQlXtz9zQXf9pwvIS_FDHFew1ZKjUp1ImCPeRByFZ_TNzzSBAeYoxvSw-260s8iyyDKQAES83WzPTA0PJMIMir-FYMd-RZA0YM4VUftbDVAWRQp"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-7xl mx-auto">
+<!-- Hero Profile Section -->
+<section class="flex flex-col md:flex-row items-center gap-8 mb-12 py-8 bg-[#121212] rounded-3xl p-8 border border-white/5">
+<div class="relative">
+<div class="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-[#FF3D00] p-1">
+<img alt="Alex Chen" class="w-full h-full rounded-full object-cover" data-alt="A detailed, high-resolution portrait of a young male cinephile in his late 20s. He is wearing a clean black hoodie, illuminated by dramatic neon orange-red accent lighting from one side. The background is a dark, minimalist home theater setup with a soft bokeh effect. The overall mood is sophisticated and high-end, aligning with the dark room cinematic philosophy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtd-TgUnAXXeXVzinaR9ko6i11NByLxPOkrLilkXvMx5oFCdzYwErYZhOxnSSaMaQw7nCcn0oIo0w1WpuEE6mVw49VCmSz3DiP-337BDOAjSR0JB5D9ufjhx09ETb9C4eIq9fnY7qQ4ejSsiwcp_1DbT3px332J-qhYJIUSegHLuEr-ie1k6KavZnBKe9MTAmKXddFv5_cvTErY57RbanAIdbFkv5qlUlG3V8iPmGO807c2IAopISolHQDoyEoxliM2stYpQS2AFCl"/>
+</div>
+<div class="absolute bottom-1 right-1 bg-[#FF3D00] p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" data-icon="edit">edit</span>
+</div>
+</div>
+<div class="text-center md:text-left flex-1">
+<h2 class="font-display-lg text-headline-md mb-1">Alex Chen</h2>
+<p class="text-zinc-500 font-label-caps uppercase tracking-widest mb-4">Premium Member • Joined June 2023</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-4">
+<div class="bg-surface-container-highest px-4 py-2 rounded-xl border border-white/5">
+<span class="block text-[#FF3D00] font-bold text-xl">142</span>
+<span class="text-xs uppercase text-zinc-400">Movies Watched</span>
+</div>
+<div class="bg-surface-container-highest px-4 py-2 rounded-xl border border-white/5">
+<span class="block text-[#FF3D00] font-bold text-xl">28</span>
+<span class="text-xs uppercase text-zinc-400">Reviews</span>
+</div>
+<div class="bg-surface-container-highest px-4 py-2 rounded-xl border border-white/5">
+<span class="block text-[#FF3D00] font-bold text-xl">1.2k</span>
+<span class="text-xs uppercase text-zinc-400">Watchlist</span>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<!-- Left Column: Content Grids -->
+<div class="lg:col-span-8 space-y-12">
+<!-- My Watchlist -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<div>
+<h3 class="font-title-sm text-title-sm text-white mb-1">My Watchlist</h3>
+<p class="text-zinc-500 text-sm">Movies you've saved to watch later</p>
+</div>
+<button class="text-[#FF3D00] text-sm font-bold uppercase tracking-widest flex items-center gap-1 hover:gap-2 transition-all">
+                            View All <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="group relative aspect-[2/3] rounded-2xl overflow-hidden bg-[#121212] border border-white/5 transition-transform duration-300 hover:scale-[1.02]">
+<img alt="Sci-Fi Thriller" class="w-full h-full object-cover" data-alt="A dark and moody cinematic movie poster for a sci-fi thriller. The image features a lone figure silhouetted against a massive, glowing orange celestial body. The lighting is harsh and dramatic with high contrast. The visual style is editorial and premium, utilizing deep blacks and vibrant Action Orange-Red accents in the highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZV8_i4zd0XivawPKOiO6A0tTrlZUxbtc047C9tPyCCbHkS6aQTDmddJslsLJJfo-NiDNY8pNyQYs7ODxvdscXutV63YQ6-Fcr6iz-0Pf2HyUBA0KR3hmSxQGbF6ka3KPKVyx_2bfxolJGEVJvbkaiUhQn81gkMJpiDkAHUymMcEXB8cT8Nn721eaQwxjApPlTZd83flkdCjrkSN06H2zxH6Ee1eNjx0HIctKCbwlX5hLEdgikHxsfRYE2113x5aVvlIXeh4kGgj1_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="bg-[#FF3D00] text-white text-[10px] font-bold px-2 py-0.5 rounded-full mb-2 inline-block">4K</span>
+<h4 class="text-white font-bold text-sm leading-tight">Neon Shadows</h4>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative aspect-[2/3] rounded-2xl overflow-hidden bg-[#121212] border border-white/5 transition-transform duration-300 hover:scale-[1.02]">
+<img alt="Action Epic" class="w-full h-full object-cover" data-alt="A cinematic movie poster for an action epic. The scene shows a modern city skyline at night with streaks of vibrant red light trails. The overall atmosphere is cold and metallic with high-contrast shadows. The aesthetic is clean and modern, focusing on architectural symmetry and bold theatrical lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu29TWtHCIqDR3KSgG7HT0ikZzPMnkeCnSe8qFUAiqMPjjHzkbYcImdTObC_2y7B42x5dry9VDVU0zo-wMH2NZShBAT-YcoFL5uZoogQ02gx1Dcmu5jwpK8MQ1Mc_PWQah7ImQRRGtHHCGZKp5wYr1OJOHcZshPkaQRgo9WA30NM6Aw52KdOnaWquhdhTzBfzc0-rwp1ex52bJNzryeEh-pdDZxg0fVhK3N5sz_7jzIpmtpWRw3OPM7x2v1LIi47FIpOl4IxSB1Wcr"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="bg-white/20 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-full mb-2 inline-block uppercase">New</span>
+<h4 class="text-white font-bold text-sm leading-tight">Iron Protocol</h4>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative aspect-[2/3] rounded-2xl overflow-hidden bg-[#121212] border border-white/5 transition-transform duration-300 hover:scale-[1.02] hidden sm:block">
+<img alt="Mystery Noir" class="w-full h-full object-cover" data-alt="A high-contrast cinematic still from a classic noir mystery. A detective in a trench coat stands under a single streetlamp in the rain. The image is rendered in deep charcoal grays with stark white highlights and a single accent of deep crimson red on a neon sign. The mood is mysterious and immersive." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzba0J9cbW1B-6385afNPV0OqA9hcbFtPsb-aaYYcv3MTvi4wDVOR_oTdzKDdgtR6iMnOmhWBhojOVfkU8vP_7P910O1HTOB1tMpvtip5efCvDgeYD7oSaHM4qK9bTCb5VGSC1rWq1kYpl5OoASDvLHDt6tj4eptGOYa5ymrhk5MxmO1tDGG_pmqBduZNv5LeVlINF_pVEGCdcF2pvve86Jpk0gEJEWLfFdcmPKpaJBu3GCe4DI2P71ndeBcVTs93o-VS0TCjiLSH7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="bg-[#FF3D00] text-white text-[10px] font-bold px-2 py-0.5 rounded-full mb-2 inline-block">TOP 10</span>
+<h4 class="text-white font-bold text-sm leading-tight">Whispering Rain</h4>
+</div>
+</div>
+</div>
+</section>
+<!-- Favorites / History Bento -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-[#121212] rounded-3xl p-6 border border-white/5 flex flex-col h-full">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-[#FF3D00]" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<h3 class="font-title-sm text-white">Favorites</h3>
+</div>
+<div class="flex -space-x-4 mb-4">
+<div class="w-14 h-14 rounded-xl border-2 border-[#121212] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up of a dramatic movie character profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKfk70lqWUG_am28DoEVXvbj5GGhiVy2dfGAKXWgU_LeetYrnk1jD4QGqrWXo-vnKcikNBBJL7BnQRz42YGE7r5uX3Qz5FiFAPUQBArwF1AEEhp_8gbf-WqPqRR4NplVmu2BuTumrRNc8U4EvhDaezUa-Ds_3DAPTWnnbmZXCH5VLS0k1sSgCpi1dLPub9OV5fNXaZazCQC10UxlP8_FsecUIXci98SSFkZ90XtMo_irtMzgtLTIU73GAR97U0x9WVG7q3ZT14MvzG"/>
+</div>
+<div class="w-14 h-14 rounded-xl border-2 border-[#121212] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Abstract cinematic light patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-milJ3fkbqzl7a2l4gjwXO0-ca5cYfrzXMdjK07MyqAZK3cYOOMrGeZxvdYfmI28lIXETj8Ed1xfks0bdnr4ZXBYYClRRu6ihPpfEY3sVNLQzQE-HFwQFN26TdsaLBmMdKihov75TglF8SuqfLdPqb_UyMlCRxjqjr8jYL8wNmqJLrzKe_vhCA7QwjwXqk82AZbmaU7HKl3aLlTHd7M8OTLZVSZSRMYpLygwfeL7cS5pI56lYlMKj0U_AD-1Ez_rqFsCqeVo86qRx"/>
+</div>
+<div class="w-14 h-14 rounded-xl border-2 border-[#121212] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Classic cinema theater seating" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj1vm5NhnBVjyEm-NuvE93MLJJcSiri8UdIsat1rmEFrzvEsCryaDrixSeboj8-XAypxX2rRUxgLsLVchNQP89UEaeWiiIozNkz1jNpNjvXVx1Ubw835f-qEgUJO7JqIwVupe3O1l3tJl6gSZ2_z-hnpFY-XP25zBC2kCPoTHn4Si7rA-2zUzSZs6xF0OnZoHN0sbSgcWTEHu2Nh0WrdNS_qeGTUZ2a_lfeQDE0479vtf8QwPyQ4VP-8tEgjaRdQyrqiowk85ja78c"/>
+</div>
+<div class="w-14 h-14 rounded-xl border-2 border-[#121212] bg-[#1A1A1A] flex items-center justify-center text-xs text-zinc-400 font-bold">+12</div>
+</div>
+<p class="text-zinc-500 text-sm mt-auto">Curated list of your all-time top rated cinematography.</p>
+</div>
+<div class="bg-[#121212] rounded-3xl p-6 border border-white/5 flex flex-col h-full">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-[#FF3D00]" data-icon="history">history</span>
+<h3 class="font-title-sm text-white">Watch History</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-10 rounded-lg overflow-hidden bg-zinc-800">
+<img class="w-full h-full object-cover" data-alt="Sunset landscape from a movie scene" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKjMphZzFe7VyIf0lCNUuZxI4q_Gd8lLuO-qxuE1VTrOS8BKMzQRGRqK0lJRvC7wJklhMwbvmFQRBjv-UByyxoAynTm5IGwy7pxGm2Q5abi7Gp3_267Fz8NqtaI4tJg4gUAQSxhMJYdsA9TnectbN0b7ywlZ9X4kiGy1qVAzbLsYfTvioVPTePmM0bg3bu9FWLf3YIMwkBF6VYxlUIFhyCWhxdfcQtOlyGaEQ21VsieWMFD8EgNyiJ-Q5lRZNPl_G998KXbPEXtnls"/>
+</div>
+<div class="flex-1">
+<h5 class="text-sm font-bold text-white leading-none mb-1">Dune Rising</h5>
+<div class="w-full bg-zinc-800 h-1 rounded-full overflow-hidden">
+<div class="bg-[#FF3D00] h-full w-3/4"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-16 h-10 rounded-lg overflow-hidden bg-zinc-800 opacity-60">
+<img class="w-full h-full object-cover" data-alt="B&amp;W cinema film reel close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcxnjS_hjY_xtVHRi1-LmuEvl7Aoa97IuQ3FXF8WevH2s_oRkjcd96Mtdp5gLaTbA5w34w1FO23Q8AVnBdt--6AudIDue3GdkxGQeuS74TQmn_gOk-jI6LFTatTaxIEneMsajENHDaMqMb-e-XQD_qCO3fj_prMTmLIEznGdJ5JU9AjyBd_4t81FQjt9kEmc9_AzuXkMu1ckS-fVC08AOjnsvKwuzxhWmBlTISBndpGW5y2w6alTFPkNnbPDqfYXdkWC7t8aBfmiwy"/>
+</div>
+<div class="flex-1">
+<h5 class="text-sm font-bold text-zinc-400 leading-none mb-1">Old Hollywood</h5>
+<span class="text-[10px] text-zinc-500 uppercase">Finished 2 days ago</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Settings Menu -->
+<div class="lg:col-span-4">
+<div class="bg-[#121212] rounded-3xl border border-white/5 overflow-hidden sticky top-28">
+<div class="p-6 border-b border-white/5">
+<h3 class="font-title-sm text-white">Account Settings</h3>
+</div>
+<nav class="p-2">
+<a class="flex items-center justify-between p-4 rounded-2xl hover:bg-white/5 transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-[#FF3D00]">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</div>
+<div>
+<span class="block text-white font-bold text-sm">Notifications</span>
+<span class="text-xs text-zinc-500">Alerts, deals, and releases</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-zinc-600 group-hover:text-white transition-colors" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 rounded-2xl hover:bg-white/5 transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-[#FF3D00]">
+<span class="material-symbols-outlined" data-icon="loyalty">loyalty</span>
+</div>
+<div>
+<span class="block text-white font-bold text-sm">Subscription</span>
+<span class="text-xs text-zinc-500">Manage Cineverse Gold Plan</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-zinc-600 group-hover:text-white transition-colors" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 rounded-2xl hover:bg-white/5 transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-[#FF3D00]">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+</div>
+<div>
+<span class="block text-white font-bold text-sm">Privacy &amp; Security</span>
+<span class="text-xs text-zinc-500">Password and data control</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-zinc-600 group-hover:text-white transition-colors" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 rounded-2xl hover:bg-white/5 transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-[#FF3D00]">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</div>
+<div>
+<span class="block text-white font-bold text-sm">Help Center</span>
+<span class="text-xs text-zinc-500">FAQ and support tickets</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-zinc-600 group-hover:text-white transition-colors" data-icon="chevron_right">chevron_right</span>
+</a>
+<div class="my-2 border-t border-white/5"></div>
+<button class="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-error-container/20 text-[#ffb4ab] transition-colors group">
+<div class="w-10 h-10 rounded-xl bg-error-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+</div>
+<span class="font-bold text-sm">Sign Out</span>
+</button>
+</nav>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-2xl border-t border-white/10 bg-[#121212]/95 backdrop-blur-xl flex justify-around items-center h-20 px-4 pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.5)]">
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Spline_Sans'] text-[11px] font-medium uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-['Spline_Sans'] text-[11px] font-medium uppercase tracking-widest mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+<span class="font-['Spline_Sans'] text-[11px] font-medium uppercase tracking-widest mt-1">Watchlist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#FF3D00] scale-110 transition-transform active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-['Spline_Sans'] text-[11px] font-medium uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

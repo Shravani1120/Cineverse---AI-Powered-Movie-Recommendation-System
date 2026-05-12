@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-container-low": "#291712",
+                  "tertiary": "#a6c8ff",
+                  "tertiary-fixed-dim": "#a6c8ff",
+                  "tertiary-container": "#2d91ff",
+                  "on-primary": "#621100",
+                  "secondary-fixed-dim": "#c8c6c5",
+                  "on-primary-fixed": "#3c0700",
+                  "surface-container-high": "#392520",
+                  "secondary-fixed": "#e5e2e1",
+                  "secondary": "#c8c6c5",
+                  "on-background": "#fddbd3",
+                  "on-error-container": "#ffdad6",
+                  "on-surface": "#fddbd3",
+                  "surface-dim": "#200f0b",
+                  "outline": "#ae887f",
+                  "inverse-surface": "#fddbd3",
+                  "surface-bright": "#4a342f",
+                  "on-tertiary-fixed": "#001c3b",
+                  "primary": "#ffb4a2",
+                  "on-primary-container": "#560e00",
+                  "surface-container-highest": "#45302a",
+                  "inverse-primary": "#b42800",
+                  "surface-variant": "#45302a",
+                  "surface-tint": "#ffb4a2",
+                  "on-error": "#690005",
+                  "on-surface-variant": "#e8bdb3",
+                  "primary-fixed-dim": "#ffb4a2",
+                  "on-secondary-container": "#b7b5b4",
+                  "outline-variant": "#5e3f38",
+                  "primary-fixed": "#ffdad2",
+                  "surface": "#200f0b",
+                  "error-container": "#93000a",
+                  "on-tertiary-fixed-variant": "#004787",
+                  "surface-container-lowest": "#1a0a06",
+                  "background": "#200f0b",
+                  "surface-container": "#2d1b16",
+                  "on-tertiary": "#003060",
+                  "on-secondary-fixed-variant": "#474746",
+                  "on-tertiary-container": "#002a54",
+                  "on-primary-fixed-variant": "#8a1d00",
+                  "secondary-container": "#474746",
+                  "on-secondary-fixed": "#1c1b1b",
+                  "tertiary-fixed": "#d5e3ff",
+                  "inverse-on-surface": "#402b26",
+                  "primary-container": "#ff562c",
+                  "on-secondary": "#313030",
+                  "error": "#ffb4ab"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "unit": "8px",
+                  "gutter": "16px",
+                  "container-margin": "24px",
+                  "card-gap": "20px"
+          },
+          "fontFamily": {
+                  "body-md": ["Spline Sans"],
+                  "label-caps": ["Spline Sans"],
+                  "title-sm": ["Spline Sans"],
+                  "headline-md": ["Spline Sans"],
+                  "display-lg": ["Spline Sans"]
+          },
+          "fontSize": {
+                  "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                  "title-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                  "headline-md": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                  "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { background-color: #050505; color: #fddbd3; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .custom-scrollbar::-webkit-scrollbar { height: 2px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #FF3D00; }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md antialiased overflow-x-hidden">
+<header class="fixed top-0 z-50 w-full bg-[#050505]/80 backdrop-blur-md border-b border-white/10 flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-zinc-400 cursor-pointer">menu</span>
+<h1 class="text-2xl font-black italic text-[#FF3D00] tracking-widest font-['Spline_Sans'] uppercase">CINEVERSE</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-white/20">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A professional studio headshot of a person with a warm, friendly expression, illuminated by soft cinematic lighting with subtle orange rim lights. The background is a dark, out-of-focus modern apartment with hints of warm interior lighting. The overall aesthetic is clean, premium, and fits a high-end cinematic application interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkjXSiyasy8FEEdkmpVSxleBmTTe9ln7C1KWA_S78q7nGG18yxWMjD5p29PCGgEl1H17WaKRP-GBO4xp52VH2tyHqjMymiZsUzbJeJCVka2RNskl2l4_b-7lPPk1v5FGBCo0jJsUbUjitxN_t9zLVNOM__WRD8SAqDas9PUZ4_WXU2ZWe8rRw9nZWovBm_RnyS43ssaGv80YTti3dlg3TjtM8sHpWVRIYtvEcmuqhkXjqT3fIkMtwqBq_eUL20zCVkskRlNzkXY1A6"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-7xl mx-auto">
+<section class="mb-10">
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-zinc-500">search</span>
+</div>
+<input class="w-full bg-[#121212] border-b-2 border-white/10 focus:border-[#FF3D00] text-on-surface py-4 pl-12 pr-4 rounded-t-lg transition-all outline-none font-title-sm text-title-sm placeholder-zinc-600" placeholder="Search by movie title..." type="text"/>
+</div>
+</section>
+<section class="mb-8">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-md text-headline-md text-white uppercase tracking-tight">Home Feed</h2>
+<div class="flex gap-2">
+<button class="material-symbols-outlined text-[#FF3D00] p-2 hover:bg-white/5 rounded-full transition-all">grid_view</button>
+<button class="material-symbols-outlined text-zinc-500 p-2 hover:bg-white/5 rounded-full transition-all">view_list</button>
+</div>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-4 custom-scrollbar no-scrollbar whitespace-nowrap mb-8">
+<button class="px-6 py-2 rounded-full font-label-caps text-label-caps bg-primary-container text-on-primary-container">Trending</button>
+<button class="px-6 py-2 rounded-full font-label-caps text-label-caps bg-[#121212] text-zinc-400 hover:text-white border border-white/10 transition-all">Popular</button>
+<button class="px-6 py-2 rounded-full font-label-caps text-label-caps bg-[#121212] text-zinc-400 hover:text-white border border-white/10 transition-all">New Releases</button>
+<button class="px-6 py-2 rounded-full font-label-caps text-label-caps bg-[#121212] text-zinc-400 hover:text-white border border-white/10 transition-all">Top Rated</button>
+<button class="px-6 py-2 rounded-full font-label-caps text-label-caps bg-[#121212] text-zinc-400 hover:text-white border border-white/10 transition-all">Awards</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[2/3] w-full rounded-xl overflow-hidden relative shadow-2xl bg-[#121212] transition-transform duration-300 group-hover:scale-[1.02]">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="A moody cinematic movie poster of a futuristic cyberpunk city at night with towering neon skyscrapers and flying vehicles. The primary colors are deep blacks and vibrant neon oranges and teals, creating a high-contrast theatrical look. The lighting is dramatic, with heavy shadows and glowing volumetric fog reflecting off wet asphalt streets." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAq4NACl6VrUM3QChnFq-DZbo2zAnbJOofrS1de0ZtqSo6Rm-YxfKEM9lVBogUUiANofz0D-PZ4kfXLmsziCtbrgQdx0MkxAWlwMUPAhhqhMx8gWlwkX8BQpVZ3yLk8VK7NqgiSVa7GQ5qUsjPo-SbM1z6Nf5bZeX8CndZec04cDpL-hVStTQACn_nlExdJ7VhqTcz0kdpQcr4dABL_Nh4sJbMXawcXXaWuL5BPI5zwr47kUemyX4QzoJYU5pOBlpNn9a5wK-Ll9QP"/>
+<div class="absolute top-3 right-3 bg-[#FF3D00] text-white text-[10px] font-bold px-2 py-1 rounded">4K</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-white/20">
+<div class="h-full bg-[#FF3D00] w-[65%] shadow-[0_0_8px_#FF3D00]"></div>
+</div>
+</div>
+<div>
+<h3 class="font-title-sm text-white truncate">Neon Horizon</h3>
+<p class="text-zinc-500 text-sm">Sci-Fi • 2024</p>
+</div>
+</div>
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[2/3] w-full rounded-xl overflow-hidden relative shadow-2xl bg-[#121212] transition-transform duration-300 group-hover:scale-[1.02]">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="A dramatic cinematic poster for a psychological thriller featuring a silhouette of a man walking into a blinding light at the end of a dark, derelict corridor. The visual style is stark and editorial, using deep black charcoal tones and brilliant white highlights. The atmosphere is tense and mysterious, with sharp architectural shadows creating an immersive depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHnDOR_Xu_cALGg8notGoPY_VIBaCSayPJbKnTQH-G-4NasbFcJTiEQQKEkMekRHd_WQW28G8qKBx9ah44ABnEHW9hYf20DOFNoUiWs3pUVo565_RY90qx5LEQDYseTWF_o_WHMu-v4zJJaeWk7OdinQdjvLBYhjwv2DUCKTKtC3wiveY8zKyOiM48S6a6NMsrk6XYtiqfE9j2P0mBN_xyaRQmn0s6YNi6fINszPxWp6KnxQjIp-ISPyV4vZgXQ11xd-24Jn5a7vv5"/>
+<div class="absolute top-3 right-3 bg-white text-black text-[10px] font-bold px-2 py-1 rounded">HD</div>
+</div>
+<div>
+<h3 class="font-title-sm text-white truncate">The Silent Echo</h3>
+<p class="text-zinc-500 text-sm">Thriller • 2023</p>
+</div>
+</div>
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[2/3] w-full rounded-xl overflow-hidden relative shadow-2xl bg-[#121212] transition-transform duration-300 group-hover:scale-[1.02]">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="An epic fantasy movie poster showing a lone warrior standing atop a jagged mountain peak overlooking a vast, ancient dragon circling a burning castle. The sky is a deep twilight orange and purple, with embers flying through the air. The style is grand and theatrical, with rich textures and a high-stakes cinematic atmosphere that emphasizes scale and danger." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACC8qqgaOpLYJwCJHTCRtSF1QavtMuHzXfRXBGLDJtPk0yDM03YFuF2aA0xK3c24_hHJMl8JYz8-Q3JHjOATewImP2_5Mo7DhdQqGgtLPySE0iXU75Yp8-CELB429vN4EIJC5ThOpWbpCPOenZ1SjwWneI3PYSTW3Mbeq1o0GEjo50levLSK6f8FDySfsG_LX5cYLei5Qx6BWebcB1EVdhgv-PbrZPBt884iFr8qZ_W96_UwVZ7GSTngM3isN4W2tJ_L2JgNrX2nwN"/>
+<div class="absolute top-3 right-3 bg-[#FF3D00] text-white text-[10px] font-bold px-2 py-1 rounded">TOP 10</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-white/20">
+<div class="h-full bg-[#FF3D00] w-[15%] shadow-[0_0_8px_#FF3D00]"></div>
+</div>
+</div>
+<div>
+<h3 class="font-title-sm text-white truncate">Cinder Reign</h3>
+<p class="text-zinc-500 text-sm">Fantasy • 2024</p>
+</div>
+</div>
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[2/3] w-full rounded-xl overflow-hidden relative shadow-2xl bg-[#121212] transition-transform duration-300 group-hover:scale-[1.02]">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="A vintage-inspired cinematic poster for a noir detective story set in a rainy 1950s urban landscape. A single street lamp illuminates a detective in a trench coat standing beside a classic car. The aesthetic is heavily shadowed with a monochromatic slate gray palette, punctuated by a single vibrant orange glow from a cigarette. The lighting creates a moody, immersive lean-back experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAm1NKgiZJHhzIoiCPzphz20FkvDNg09DBemL8qLOw-pJ1LJYDUEryNFigig_4g8VoqzDPIpRtNYfeNFr2MQLTCSS53EKZlk4DQT8CdhVpGtlYmtAqA8LkHY6WMfHp0QghRgin72_JYEInq5p_2ky3uAbY6MxF7-Tby5cYHysfwxaSSqwPfdENorMbLcLj4MjpjpEKmJlOl3LnxNuLWdVGPOp4UyZCAcUWtPuNR8nQiMZ_YEiDxaIqRkVZb0scWyY1Xn2opxVw78Gf"/>
+<div class="absolute top-3 right-3 bg-white text-black text-[10px] font-bold px-2 py-1 rounded">HD</div>
+</div>
+<div>
+<h3 class="font-title-sm text-white truncate">Midnight Ledger</h3>
+<p class="text-zinc-500 text-sm">Noir • 2023</p>
+</div>
+</div>
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[2/3] w-full rounded-xl overflow-hidden relative shadow-2xl bg-[#121212] transition-transform duration-300 group-hover:scale-[1.02]">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="A modern documentary poster featuring a macro close-up of a human eye with intricate digital data patterns reflecting in the iris. The color palette is dominated by deep charcoal blacks and sharp electric blue accents, with a high-contrast editorial feel. The lighting is clinical and sharp, highlighting the technological theme and modern cinematic discovery aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu9iQdb1cxZFPSluDrRqWYOPy8ZLPYB60GiBFEMI-eXdL_cxqZcRso0ZcjIkARRobNpl7SR4I-VAW7qQKJ2S6krG4Qb5k0tvKpIg3WtrhJVzxbBOtnz-YM5lgHN53hwsHZBHOEM6TZI1VyDbsPCHTzQmmXzZCf6H3pFCc3s4u7z0Fy098Fi4sjrZif8rrZpOpO5avaN46YDZXrWEomfVt1P4W4tqP1IRdCwykldcC4TWsKDltFps6XAhVKh8VO_OG3mJVlMRw0R4gA"/>
+</div>
+<div>
+<h3 class="font-title-sm text-white truncate">Neural Link</h3>
+<p class="text-zinc-500 text-sm">Docu • 2024</p>
+</div>
+</div>
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[2/3] w-full rounded-xl overflow-hidden relative shadow-2xl bg-[#121212] transition-transform duration-300 group-hover:scale-[1.02]">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="A high-intensity action movie poster showing a high-speed chase on a futuristic highway with sleek black motorbikes and trails of light. The composition is dynamic and diagonal, with motion blur and sparks flying. The palette is dark and premium with intense orange fire effects and cold metal surfaces, creating a fast-paced and sleek theatrical visual." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW_6CY8kwPW7G3qB5h8u8lelFAFxxC8kiVyitlFSGdBrxZiyuroGjwb920p-LyAB6JifBPTNccSSgxc1BcufBj3QwuIM5sYnR4vj6WldOPevPmsoVU9ygO7gR7qJjWZqOmRgMjUOxksM-GQ_5e4-nEtLDZSxZ4zy86UOhjgNFRWdun0M5IIi-SwkuavcClwj-UaIgDr3qDOQOKVl0l-3sMPrjkGviMTcMedGMG5c4V466sbxn3rNZaFt6oRDSdn1fdyR23PF4i6R4u"/>
+<div class="absolute top-3 right-3 bg-[#FF3D00] text-white text-[10px] font-bold px-2 py-1 rounded">4K</div>
+</div>
+<div>
+<h3 class="font-title-sm text-white truncate">Velocity Zero</h3>
+<p class="text-zinc-500 text-sm">Action • 2024</p>
+</div>
+</div>
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[2/3] w-full rounded-xl overflow-hidden relative shadow-2xl bg-[#121212] transition-transform duration-300 group-hover:scale-[1.02]">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="A serene yet powerful drama movie poster depicting a young woman standing in a vast golden wheat field at sunset. The lighting is warm and ethereal, with long shadows and a glowing orange sun on the horizon. The style is cinematic and editorial, prioritizing a clean, expansive feel with a palette of deep golds and earthy blacks." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGE3DG_FrKyX2c94M5ivKksa-XzpbDx0N-xjBjsPflAN28JMOaUfj5iAQPOtqmRVNs_fiTARNw3fVf-JFZqfD4eo4x4cXNkf5edcByVpBrgDSrP6o0YeGTrcej-c7OQ_hIjR79l2uu14McDIw0QS81ndQ6w8qj4Lt2FOe6SjdgXgVOiHnz04s29h-mvIB7eMHyTgHY-jd11wGxcrh0O-UnCbxu3WzPpNCxhkrvvXzS8sRl6pmEs6pA_BqXD4DAQSW4auKnyIBgVOjU"/>
+</div>
+<div>
+<h3 class="font-title-sm text-white truncate">Harvest Moon</h3>
+<p class="text-zinc-500 text-sm">Drama • 2023</p>
+</div>
+</div>
+<div class="group relative flex flex-col gap-3">
+<div class="aspect-[2/3] w-full rounded-xl overflow-hidden relative shadow-2xl bg-[#121212] transition-transform duration-300 group-hover:scale-[1.02]">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="A chilling horror movie poster featuring a dense, misty forest at night with a single, old-fashioned lantern hanging from a dead tree branch. The color palette is extremely dark with charcoal grays and blacks, with the only light source being a pale, sickly yellow glow from the lantern. The atmosphere is thick with dread and mystery, perfect for a modern cinematic app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWyZ0S3xcD3lFTmLEbpqyNXcUWSH70cKbaHm0OtfSEwDd4Bp23GFN0_yjDcub0hjAXEs1VKsCUISZ8bh8YSbcZvyHHxC_Tg6lXDoxAykn_TL4KvTjametCkSbW7GgEsQgxMPLH2mcAt3VwGGts0vRY0MY8HSWsJoL2Jw94KpX_uDIcnvK0vt5QVnx-KJ_iE6GbS1H3D3f7eKZw1mppVvtUYAEmN7fVK6if0jn9B5Kt815HP4pQ1jklo-hL1yoVimeTPuJxw97YibUG"/>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-white/20">
+<div class="h-full bg-[#FF3D00] w-[90%] shadow-[0_0_8px_#FF3D00]"></div>
+</div>
+</div>
+<div>
+<h3 class="font-title-sm text-white truncate">Whisper Woods</h3>
+<p class="text-zinc-500 text-sm">Horror • 2024</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#121212]/90 backdrop-blur-lg border-t border-white/5 shadow-[0_-8px_24px_rgba(0,0,0,0.5)]">
+<a class="flex flex-col items-center justify-center text-[#FF3D00] relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-[#FF3D00] after:rounded-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Spline_Sans'] text-[10px] font-bold uppercase tracking-wider mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-['Spline_Sans'] text-[10px] font-bold uppercase tracking-wider mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all" href="#">
+<span class="material-symbols-outlined">movie_filter</span>
+<span class="font-['Spline_Sans'] text-[10px] font-bold uppercase tracking-wider mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Spline_Sans'] text-[10px] font-bold uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-[#FF3D00] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</body></html>
